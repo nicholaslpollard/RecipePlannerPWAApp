@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Recipes - Recipe Planner</title>
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Manifest -->
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+  <div class="container" style="margin-top: 6rem;">
+    <h4 class="center-align">All Recipes</h4>
+    <div id="recipe-list" class="row">
+    </div>
+  </div>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <!-- Navbar JS -->
+  <script src="../js/navbar.js"></script>
+
+  <!-- Firebase & All Recipes JS -->
+<script type="module">
+  import { db } from "../js/firebase-config.js";
+  import { initAllRecipes } from "../js/all-recipes.js";
+
+  initAllRecipes(db);
+</script>
+
+</body>
+</html>

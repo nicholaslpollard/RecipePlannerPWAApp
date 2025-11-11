@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="theme-color" content="#009688" />
+
+    <title>Recipe Planner</title>
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Materialize CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Main -->
+    <main class="container center-align" style="margin: 6rem 0 4rem 0;">
+        <h3>Welcome to Recipe Planner</h3>
+        <p>Organize your recipes and build your grocery list easily!</p>
+
+        <div class="section">
+            <a href="pages/all-recipes.html" class="btn-large teal waves-effect waves-light" style="margin: 1rem;">
+                See All Recipes
+            </a>
+            <a href="pages/add-recipe.html" class="btn-large green waves-effect waves-light" style="margin: 1rem;">
+                Add New Recipe
+            </a>
+            <a href="pages/update-recipe.html" class="btn-large blue waves-effect waves-light" style="margin: 1rem;">
+                Update Recipe
+            </a>
+            <a href="pages/buy-list.html" class="btn-large orange waves-effect waves-light" style="margin: 1rem;">
+                Build Grocery List
+            </a>
+        </div>
+
+        <div id="offline-status" class="center-align" style="margin-top: 2rem; color: red;"></div>
+    </main>
+
+    <!-- Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <!-- Navbar -->
+    <script src="js/navbar.js"></script> 
+    <!-- Service Worker Register -->
+    <script src="js/service-worker-register.js"></script>
+    <!-- Optional: offline status script -->
+    <script>
+        const offlineStatus = document.getElementById('offline-status');
+
+        function updateOnlineStatus() {
+            if (navigator.onLine) {
+                offlineStatus.textContent = '';
+            } else {
+                offlineStatus.textContent = 'You are offline. Some features may be unavailable.';
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+    </script>
+</body>
+</html>
