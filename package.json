@@ -1,14 +1,24 @@
 {
   "name": "recipe-planner-pwa-app",
   "version": "1.0.0",
+  "description": "PWA App Prototype for INF 654 Fall 2025",
+  "keywords": [],
+  "homepage": "https://github.com/nicholaslpollard/RecipePlannerPWAApp#readme",
+  "bugs": {
+    "url": "https://github.com/nicholaslpollard/RecipePlannerPWAApp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicholaslpollard/RecipePlannerPWAApp.git"
+  },
+  "license": "ISC",
+  "author": "Nicholas Pollard",
+  "type": "commonjs",
   "main": "service-worker.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
-  "keywords": [],
-  "author": "Nicholas Pollard",
-  "license": "ISC",
-  "description": "PWA App Prototype for INF 654 Fall 2025",
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^5.1.0",
